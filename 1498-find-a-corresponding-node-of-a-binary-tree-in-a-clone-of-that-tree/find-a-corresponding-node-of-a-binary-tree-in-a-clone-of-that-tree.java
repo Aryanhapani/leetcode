@@ -31,7 +31,7 @@ class Solution {
             queue2.add(node2.left);
         }
 
-        if(node2.right!=null){
+        if(node1.right!=null){
             queue1.add(node1.right);
             queue2.add(node2.right);
         }
