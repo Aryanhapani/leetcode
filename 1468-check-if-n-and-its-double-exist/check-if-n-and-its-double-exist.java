@@ -1,20 +1,24 @@
 class Solution {
     public boolean checkIfExist(int[] nums) {
-         HashMap<Integer,Integer> map=new HashMap<Integer,Integer>();
+      Arrays.sort(nums);
 
+        
         for (int i=0;i<nums.length;i++) {
-           map.put(nums[i],i);
-        }
 
-        boolean flag=false;
-        for (int i=0;i<nums.length;i++) {
-           
-            if (map.containsKey(2*nums[i]) && map.get(2*nums[i])!=i) {
-                   flag=true;
-                     break;
+            int k=0;
+            int m=nums.length-1;
+            while (k<=m) {
+                int mid=(k+m)/2;
+                if (nums[mid]==2*nums[i] && mid!=i) {
+                  return true;
+                }else if(nums[mid]<2*nums[i]) {
+                    k=mid+1;
+                }else{
+                    m=mid-1;
+                }
+
             }
         }
-
-        return flag;
+        return false;
     }
 }
