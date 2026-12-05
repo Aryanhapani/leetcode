@@ -1,16 +1,20 @@
 class Solution {
     public boolean checkIfExist(int[] nums) {
-         for (int i=0;i<nums.length;i++) {
-            
-          for (int j=0;j<nums.length;j++) {
-             if (i==j) {
-                  continue;
-              }
-              if (nums[i]==2*nums[j]) {
-                  return true;
-              }
-          }
-      }
-      return false;
+         HashMap<Integer,Integer> map=new HashMap<Integer,Integer>();
+
+        for (int i=0;i<nums.length;i++) {
+           map.put(nums[i],i);
+        }
+
+        boolean flag=false;
+        for (int i=0;i<nums.length;i++) {
+           
+            if (map.containsKey(2*nums[i]) && map.get(2*nums[i])!=i) {
+                   flag=true;
+                     break;
+            }
+        }
+
+        return flag;
     }
 }
