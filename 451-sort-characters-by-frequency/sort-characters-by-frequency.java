@@ -15,14 +15,14 @@ class Solution {
 
         Collections.sort(list,(a,b)->map.get(b) - map.get(a));
 
-        String ans="";
+         StringBuilder ans=new StringBuilder();
 
         for(Character c:list){
             for(int i=0;i<map.get(c);i++){
-                ans+=c;
+                ans.append(c);
             }
         }
 
-        return ans;
+        return ans.toString();
     }
 }
