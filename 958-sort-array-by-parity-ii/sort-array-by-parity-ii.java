@@ -2,7 +2,7 @@ class Solution {
     public int[] sortArrayByParityII(int[] nums) {
          int nums2[]=new int[nums.length];
 
-       Arrays.sort(nums);
+    //    Arrays.sort(nums);
 
 
        int j=0;
