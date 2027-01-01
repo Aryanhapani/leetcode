@@ -1,41 +1,47 @@
 class Solution {
-    public boolean searchMatrix(int[][] matrix, int target) {
-        int row=matrix.length;
-        int col=matrix[0].length;
+    public boolean searchMatrix(int[][] mat, int target) {
+          int rows=mat.length;
+        int cols=mat[0].length;
+        int row=-1;
 
-        //find row
-        int sr=0;
-        int er=row-1;
-        int findrow=0;
 
-        while(sr <= er){
-            int middle=(sr+er)/2;
+int p=0;
+       int q=rows-1;
+       while (p<=q) {
+           int mid=(p+q)/2;
+           if (mat[mid][0]<=target && mat[mid][cols-1]>=target) {
+               row=mid;
+               break;
+           } else if (mat[mid][0] >target) {
+               q=mid-1;
+           }else{
+               p=mid+1;
+           }
+       }
+     
+     if(row==-1){
+        return false;
+     }
 
-            if(matrix[middle][0] <= target && matrix[middle][col-1] >= target ){
-                findrow=middle;
-                break;
-            }else if(matrix[middle][0] < target ){
-                sr=middle+1;
-            }else{
-                er=middle-1;
-            }
+    
+            int j=0;
+            int k=cols-1;
+            while (j<=k) {
+                int mid=(j+k)/2;
+                if (mat[row][mid]==target) {
+                   
+                     return true;
+                } else if (mat[row][mid]>target) {
+                    k=mid-1;
+                }else{
+                    j=mid+1;
+                }
+
+
+            
+
+
         }
- 
-
-        int l=0;
-        int m=col-1;
-        while(l<=m){
-            int colmid=(l+m)/2;
-
-            if(matrix[findrow][colmid]==target){
-                return true;
-            }else if(matrix[findrow][colmid] < target){
-                l=colmid+1;
-            }else{
-                m=colmid-1;
-            }
-        }
-
         return false;
     }
 }
